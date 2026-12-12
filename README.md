@@ -19,8 +19,8 @@ MTLCO（Multi-Timescale Latent Coordination Architecture，原 DBA V2.2）的本
 先克隆仓库。校验归档仅需 Python 3.11 和标准库。
 
 ```bash
-git clone https://github.com/TNong611/dba-reproducible-experiments.git
-cd dba-reproducible-experiments
+git clone https://github.com/TNong611/mtlco-reproducible-experiments.git
+cd mtlco-reproducible-experiments
 python reproduce.py verify
 ```
 
@@ -62,7 +62,7 @@ Windows 虚拟环境解释器在 `.venv\Scripts\python.exe`，Linux 在 `.venv/b
 
 ## 阅读归档和复算结果
 
-原有 15 项实验及 v5 报告保留，仓库地址和实验目录沿用历史路径。新增归档有 18 份 JSON，其中四份 `_v1` / `_v2_long` 网格 JSON 及对应缓存记录早期历史生成协议。`grid_noise_results_v2_long.json` 的历史摘要和 +12 token 中位数对应旧协议。当前复现入口重新生成现行协议的结果。
+原有 15 项实验及 v5 报告可在本仓库查阅。新增归档有 18 份 JSON，其中四份 `_v1` / `_v2_long` 网格 JSON 及对应缓存记录早期历史生成协议。`grid_noise_results_v2_long.json` 的历史摘要和 +12 token 中位数对应旧协议。当前复现入口重新生成现行协议的结果。
 
 `experiment-manifest.json` 区分公开文件摘要与本机原件摘要。公开网格缓存保留原张量，缓存身份使用检查点内容摘要和历史摘要。网格 JSON 中的本机模型路径改为权重文件名。两份隐藏门关闭记录及两份早期反馈记录保留了历史脚本摘要。旧 `window_counts` 中恢复可见的桶包含遮挡前帧，且旧脚本仅累计首个种子。反馈归档原窗也包括部分轨迹的遮挡前帧。公开入口按各轨迹的实际遮挡区间累计所有种子，报告采用复算后的分窗数字。[CPU 复算](experiments/dba-v22-local/audit_results.json)
 
