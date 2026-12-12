@@ -3,4 +3,4 @@
 experiments/dba-v22-local/*.py text eol=lf
 experiments/dba-v22-local/*.json -text
 vendor/dsh-memory-dba/** -text
-
+experiments/mtlco-minimal-loop/** -text
