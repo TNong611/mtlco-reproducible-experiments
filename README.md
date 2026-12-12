@@ -2,13 +2,15 @@
 
 MTLCO（Multi-Timescale Latent Coordination Architecture，原 DBA V2.2）的本机实验、参考运行记录与 Word 报告。DMST 按需发布目标，RWKV 跟踪持续变化的状态，共享感知—动作 Transformer 按本地周期读取条件并输出参考动作。Notebook 维护可审计的长期规则。模型间用隐向量承载语义，各控制层只采纳相邻上层的指令。
 
-- [下载 MTLCO Word 报告 v6](docs/MTLCO_多时间尺度隐向量协同架构与实验报告_v6.docx?raw=true)
+- [下载 MTLCO Word 报告 v7](docs/MTLCO_多时间尺度隐向量协同架构与实验报告_v7.docx?raw=true) · [第 8.5 节异步闭环实验与复算](experiments/mtlco-minimal-loop)
+- [历史报告 v6](docs/MTLCO_多时间尺度隐向量协同架构与实验报告_v6.docx?raw=true)
 - [19 项实验与变体的 SHA-256 清单](experiment-manifest.json) · [实验目录](experiments/dba-v22-local)
 - [逐轨迹评分与缓存探针复算](experiments/dba-v22-local/audit_results.py) · [复算记录](experiments/dba-v22-local/audit_results.json)
 - [历史报告 v5](docs/DBA_V2.2_隐向量通信架构与本机实验整合报告_v5.docx?raw=true)
 
 ## 主要结果
 
+- **异步闭环实测**　双门仿真中，规则请求到正确执行的中位数为 246.9 ms，可见门重开后为 61.5 ms。补充实验中，遮挡解除前需要改向的 11 次均成功，使用新画面纠错的中位数为 46.9 ms，同时要求 RWKV 处理过新画面时为 140.8 ms。14,217 个执行间隔相对 10 ms 的绝对偏差 P95 为 0.437 ms。[实验说明与原始轨迹](experiments/mtlco-minimal-loop) · [标准库复算](experiments/mtlco-minimal-loop/rescore.py)
 - 双门状态在遮挡中稳定时，保留 RWKV 状态与每步重置的动作准确率为 **100.0% / 87.2%**。遮挡中切换目标的仿真响应 P90 为 **105 / 235 ms**。永久遮挡且隐藏门关闭时，两组为 **54.07% / 83.82%**。两类轨迹的评分条件见报告第 8 章。[整链对照](experiments/dba-v22-local/rwkv_chain_ablation_results.json) · [永久遮挡](experiments/dba-v22-local/rwkv_hidden_flip_neverhidden_results.json)
 - 给动作头加入门态变化训练后，混合测试的两组达到 **100% / 100%**。测试始终恰有一扇门关闭，可从可见门状态推断隐藏侧。反馈纠错仍需独立干预。[设置与结果](experiments/dba-v22-local/rwkv_feedback_attribution_g0.24_inj128mixed_testmixed.json)
 - 在视觉专项中，主模型单图传 2 个 48 维 FP16 向量（192 B）时，红蓝两色都定位正确的比例为 **96.74%**。传 1 个（96 B）时为 **78.52%**，去 CoordConv 的单向量消融达到 **98.87%**。[向量数扫描](experiments/dba-v22-local/vision_spatial_results.json) · [单向量消融](experiments/dba-v22-local/vision_spatial_ablation_no_coord_k1.json)
@@ -22,6 +24,7 @@ MTLCO（Multi-Timescale Latent Coordination Architecture，原 DBA V2.2）的本
 git clone https://github.com/TNong611/mtlco-reproducible-experiments.git
 cd mtlco-reproducible-experiments
 python reproduce.py verify
+python experiments/mtlco-minimal-loop/rescore.py
 ```
 
 GPU 复现入口使用 Python 3.11、PyTorch 2.11.0+cu128、NumPy 2.4.6 和 rwkv 0.8.32 核验。新视觉和网格历史记录使用 Python 3.14.3、NumPy 2.4.3 和同版 PyTorch。RWKV 实验需支持 BF16 的 NVIDIA GPU。本机 GPU 为 8 GB 显存的 RTX 5060 Laptop GPU。Notebook 实验使用 Node.js 22 或更高版本，在 Node.js 24.14.0 上核验。
