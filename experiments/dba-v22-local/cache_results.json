@@ -1,0 +1,118 @@
+{
+  "config": {
+    "torch": "2.11.0+cu128",
+    "device": "cpu",
+    "dtype": "torch.float64",
+    "seed": 2208,
+    "layers": 2,
+    "width": 8,
+    "absolute_tolerance": 1e-12
+  },
+  "snapshot_rule": "Each token reads all round-start committed KV plus itself. Old slot versions remain visible throughout the round. Writes publish together after all round outputs, and retained tokens keep their original layer KV.",
+  "steps": [
+    {
+      "round": 1,
+      "token": "obs-A",
+      "write_slot": 0,
+      "round_start_history": [],
+      "evicted_on_commit": null,
+      "incremental_vs_replay_max_abs_error": 0.0
+    },
+    {
+      "round": 1,
+      "token": "obs-B",
+      "write_slot": 1,
+      "round_start_history": [],
+      "evicted_on_commit": null,
+      "incremental_vs_replay_max_abs_error": 0.0
+    },
+    {
+      "round": 2,
+      "token": "obs-C",
+      "write_slot": 2,
+      "round_start_history": [
+        "obs-A",
+        "obs-B"
+      ],
+      "evicted_on_commit": null,
+      "incremental_vs_replay_max_abs_error": 0.0
+    },
+    {
+      "round": 3,
+      "token": "obs-D",
+      "write_slot": 0,
+      "round_start_history": [
+        "obs-A",
+        "obs-B",
+        "obs-C"
+      ],
+      "evicted_on_commit": "obs-A",
+      "incremental_vs_replay_max_abs_error": 2.7755575615628914e-16
+    },
+    {
+      "round": 3,
+      "token": "obs-E",
+      "write_slot": 1,
+      "round_start_history": [
+        "obs-A",
+        "obs-B",
+        "obs-C"
+      ],
+      "evicted_on_commit": "obs-B",
+      "incremental_vs_replay_max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "round": 4,
+      "token": "obs-F",
+      "write_slot": 2,
+      "round_start_history": [
+        "obs-C",
+        "obs-D",
+        "obs-E"
+      ],
+      "evicted_on_commit": "obs-C",
+      "incremental_vs_replay_max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "round": 5,
+      "token": "obs-G",
+      "write_slot": 0,
+      "round_start_history": [
+        "obs-D",
+        "obs-E",
+        "obs-F"
+      ],
+      "evicted_on_commit": "obs-D",
+      "incremental_vs_replay_max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "round": 6,
+      "token": "query",
+      "write_slot": 3,
+      "round_start_history": [
+        "obs-E",
+        "obs-F",
+        "obs-G"
+      ],
+      "evicted_on_commit": null,
+      "incremental_vs_replay_max_abs_error": 4.440892098500626e-16
+    }
+  ],
+  "incremental_vs_replay_max_abs_error": 4.440892098500626e-16,
+  "perturbed_incremental_vs_replay_max_abs_error": 1.3322676295501878e-15,
+  "counterexample": {
+    "final_query_tokens": [
+      "obs-E",
+      "obs-F",
+      "obs-G",
+      "query"
+    ],
+    "historical_vs_bidirectional_snapshot_max_abs_difference": 0.6446363975119318,
+    "perturbation": "Increase feature 0 of overwritten obs-A by 2.0.",
+    "same_round_obs_B_max_abs_change": 0.0,
+    "retained_obs_E_at_commit_max_abs_change": 0.8443231372969144,
+    "final_historical_query_max_abs_change": 0.008443429153888182,
+    "final_bidirectional_snapshot_query_max_abs_change": 0.0
+  },
+  "scope": "One CPU process with synchronous staged publication and recorded slot choices. Measures attention semantics only. Production concurrency, in-flight reclamation, trained-model quality and performance are unmeasured."
+}

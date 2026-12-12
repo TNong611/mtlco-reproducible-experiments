@@ -1,0 +1,702 @@
+{
+  "dynamic": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "backbone": {
+      "sha256": "23e13ff62ac6f80b28910ffc230324939e80ddb00b98f892a5951c0da071e700",
+      "bytes": 3055062345,
+      "architecture": "RWKV-7",
+      "strategy": "cuda:0 bf16",
+      "tokenizer": "rwkv_vocab_v20230424",
+      "rwkv_package": "0.8.32"
+    },
+    "data_sha256": "f2a87f6334ec5c5e5c88d5cd1e081ba3694921f5a8a025d9c3312fd8b200cbbf",
+    "training_state_snapshots": 144,
+    "test_paths": 32,
+    "test_transitions": 64,
+    "current_state_correct": 64,
+    "before_state_correct": 32,
+    "flip_pairs_correct": 32,
+    "flip_pairs": 32,
+    "stable_pairs_correct": 32,
+    "stable_pairs": 32,
+    "latest_frame_correct": 32,
+    "elapsed_seconds": 49.59811669999999,
+    "protocol": "Gate readings alternate. At the scored time the other gate was observed one scan earlier. One frozen recurrent state is branched into a fresh changed reading and a fresh unchanged reading. Fit a ridge readout on disjoint background groups. No Notebook fields enter this readout."
+  },
+  "dynamic_samples": [
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 0,
+      "now": 1,
+      "estimated_was": 0,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 1,
+      "now": 0,
+      "estimated_was": 1,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 2,
+      "now": 3,
+      "estimated_was": 2,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 0,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 3,
+      "now": 2,
+      "estimated_was": 3,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 0,
+      "now": 2,
+      "estimated_was": 0,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 1,
+      "now": 3,
+      "estimated_was": 1,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 2,
+      "now": 0,
+      "estimated_was": 2,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 1,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 3,
+      "now": 1,
+      "estimated_was": 3,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 0,
+      "now": 1,
+      "estimated_was": 0,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 1,
+      "now": 0,
+      "estimated_was": 1,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 2,
+      "now": 3,
+      "estimated_was": 2,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 2,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 3,
+      "now": 2,
+      "estimated_was": 3,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 0,
+      "now": 2,
+      "estimated_was": 0,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 1,
+      "now": 3,
+      "estimated_was": 1,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 2,
+      "now": 0,
+      "estimated_was": 2,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 3,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 3,
+      "now": 1,
+      "estimated_was": 3,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 0,
+      "now": 1,
+      "estimated_was": 0,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 1,
+      "now": 0,
+      "estimated_was": 1,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 2,
+      "now": 3,
+      "estimated_was": 2,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 4,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 3,
+      "now": 2,
+      "estimated_was": 3,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 0,
+      "now": 2,
+      "estimated_was": 0,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 1,
+      "now": 3,
+      "estimated_was": 1,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 2,
+      "now": 0,
+      "estimated_was": 2,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 5,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 3,
+      "now": 1,
+      "estimated_was": 3,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 0,
+      "now": 1,
+      "estimated_was": 0,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 1,
+      "now": 0,
+      "estimated_was": 1,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 2,
+      "now": 3,
+      "estimated_was": 2,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 1
+    },
+    {
+      "group": 6,
+      "updated_gate": 0,
+      "changed": true,
+      "was": 3,
+      "now": 2,
+      "estimated_was": 3,
+      "estimated_now": 2,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 0,
+      "now": 0,
+      "estimated_was": 0,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 0,
+      "now": 2,
+      "estimated_was": 0,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 1,
+      "now": 1,
+      "estimated_was": 1,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 1,
+      "now": 3,
+      "estimated_was": 1,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 2,
+      "now": 2,
+      "estimated_was": 2,
+      "estimated_now": 2,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 2,
+      "now": 0,
+      "estimated_was": 2,
+      "estimated_now": 0,
+      "latest_frame_estimate": 0
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": false,
+      "was": 3,
+      "now": 3,
+      "estimated_was": 3,
+      "estimated_now": 3,
+      "latest_frame_estimate": 2
+    },
+    {
+      "group": 7,
+      "updated_gate": 1,
+      "changed": true,
+      "was": 3,
+      "now": 1,
+      "estimated_was": 3,
+      "estimated_now": 1,
+      "latest_frame_estimate": 0
+    }
+  ],
+  "integration": {
+    "rule_count": 12,
+    "retrieval_correct": 12,
+    "rule_result_sha256": "501781960caa0c481d03ef2f12bf1ee16fc404ced622bc2cfc4bb639c4444ae2",
+    "action_targets_changed_after_gate_update": 336,
+    "results": {
+      "online_plus_notebook": {
+        "correct": 1536,
+        "total": 1536,
+        "invalid_route": 0
+      },
+      "latest_frame_plus_notebook": {
+        "correct": 1200,
+        "total": 1536,
+        "invalid_route": 0
+      },
+      "unrefreshed_state_plus_notebook": {
+        "correct": 1200,
+        "total": 1536,
+        "invalid_route": 168
+      },
+      "online_plus_old_rule": {
+        "correct": 384,
+        "total": 1536,
+        "invalid_route": 672
+      },
+      "oracle_current_plus_notebook": {
+        "correct": 1536,
+        "total": 1536,
+        "invalid_route": 0
+      }
+    },
+    "protocol": "Cross held-out streamed state updates with recalled rules and two route preferences. A deterministic route policy combines the learned state estimate and the retrieved permission mask."
+  }
+}

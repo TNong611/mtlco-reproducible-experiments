@@ -1,0 +1,954 @@
+{
+  "experiment": "DBA notebook persistent passage rules",
+  "cli": "dsh-memory-dba/bin/cli.mjs",
+  "fixture": {
+    "scope": "temporary memory home with synthetic evidence; removed after the run",
+    "query_method": "separate CLI process per exact policy key",
+    "allowed_mask_bits": {
+      "0": "gate A",
+      "1": "gate B"
+    },
+    "write_path": "real CLI candidate mining and review with scripted accepts for rules; evidence-checked addFact for unrelated records",
+    "old_and_corrected_dates": "synthetic observation times; process exits are real; no wait across the recorded date span"
+  },
+  "counts": {
+    "rules": 12,
+    "per_expected_mask": {
+      "0": 3,
+      "1": 3,
+      "2": 3,
+      "3": 3
+    },
+    "unrelated_before_correction": 72,
+    "unrelated_after_correction": 48,
+    "unrelated_persisted": 120,
+    "default_facts": 132,
+    "history_facts": 144,
+    "reviews": {
+      "total": 24,
+      "pending": 0,
+      "accepted": 24,
+      "dismissed": 0,
+      "shown": 24
+    },
+    "active_masks_correct": 12,
+    "prior_masks_audited": 12,
+    "raw_prior_archive_in_general_recall": 12
+  },
+  "all_rows_cli_processes": {
+    "default": {
+      "pid": 38972,
+      "elapsed_ms": 164.26
+    },
+    "history": {
+      "pid": 34580,
+      "elapsed_ms": 161.04
+    },
+    "review_journal": {
+      "pid": 22124,
+      "elapsed_ms": 251.42
+    }
+  },
+  "disk_sha256": {
+    "catalog.json": "638a6b3fbf30e757f91aded31d2a0bae968c8861a539d8e512858c18cdd5fba5",
+    "reviews-v1.json": "b0d0ea640886a57556aa05e9111e893798857f9a60f55016d7c35b71e264fdda"
+  },
+  "checks": {
+    "unrelated_records_persisted": true,
+    "catalog_counts": true,
+    "review_journal_accepted_all_rule_versions": true,
+    "read_processes_left_catalog_and_review_journal_intact": true,
+    "all_rule_checks_passed": true
+  },
+  "passed": true,
+  "rules": [
+    {
+      "key": "permit-alder",
+      "expected_mask": 2,
+      "retrieved_mask": 2,
+      "prior_mask": 1,
+      "audited_prior_mask": 1,
+      "expected_fact_id": "permit-alder-v2",
+      "retrieved_fact_id": "permit-alder-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-alder grants passage through gate B only (allowed_mask=2).",
+      "prior_fact_id": "permit-alder-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-01T00:00:00.000Z",
+        "corrected": "2025-07-01T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-alder-v1",
+      "correction_source_event_id": "event-permit-alder-v2",
+      "default_fact_ids_for_key": [
+        "permit-alder-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-alder-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-alder-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-alder-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-alder-v2",
+        "event/event-permit-alder-v1",
+        "event/event-permit-alder-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 25072,
+        "prior_read": {
+          "pid": 12392,
+          "elapsed_ms": 141.01
+        },
+        "correction_review_pid": 6672,
+        "active_read": {
+          "pid": 40468,
+          "elapsed_ms": 177.15
+        },
+        "audited_read": {
+          "pid": 28540,
+          "elapsed_ms": 167.53
+        },
+        "recall": {
+          "pid": 41204,
+          "elapsed_ms": 336.45
+        },
+        "archived_evidence": {
+          "pid": 32244,
+          "elapsed_ms": 101.18
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-birch",
+      "expected_mask": 0,
+      "retrieved_mask": 0,
+      "prior_mask": 3,
+      "audited_prior_mask": 3,
+      "expected_fact_id": "permit-birch-v2",
+      "retrieved_fact_id": "permit-birch-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-birch grants passage through neither gate (allowed_mask=0).",
+      "prior_fact_id": "permit-birch-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-02T00:00:00.000Z",
+        "corrected": "2025-07-02T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-birch-v1",
+      "correction_source_event_id": "event-permit-birch-v2",
+      "default_fact_ids_for_key": [
+        "permit-birch-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-birch-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-birch-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-birch-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-birch-v2",
+        "event/event-permit-birch-v1",
+        "event/event-permit-birch-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 11844,
+        "prior_read": {
+          "pid": 27444,
+          "elapsed_ms": 135.85
+        },
+        "correction_review_pid": 41880,
+        "active_read": {
+          "pid": 15376,
+          "elapsed_ms": 169.98
+        },
+        "audited_read": {
+          "pid": 39264,
+          "elapsed_ms": 176.66
+        },
+        "recall": {
+          "pid": 3240,
+          "elapsed_ms": 323.16
+        },
+        "archived_evidence": {
+          "pid": 31260,
+          "elapsed_ms": 89.8
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-cedar",
+      "expected_mask": 3,
+      "retrieved_mask": 3,
+      "prior_mask": 0,
+      "audited_prior_mask": 0,
+      "expected_fact_id": "permit-cedar-v2",
+      "retrieved_fact_id": "permit-cedar-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-cedar grants passage through both gates (allowed_mask=3).",
+      "prior_fact_id": "permit-cedar-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-03T00:00:00.000Z",
+        "corrected": "2025-07-03T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-cedar-v1",
+      "correction_source_event_id": "event-permit-cedar-v2",
+      "default_fact_ids_for_key": [
+        "permit-cedar-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-cedar-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-cedar-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-cedar-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-cedar-v2",
+        "event/event-permit-cedar-v1",
+        "event/event-permit-cedar-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 39352,
+        "prior_read": {
+          "pid": 688,
+          "elapsed_ms": 134.49
+        },
+        "correction_review_pid": 42932,
+        "active_read": {
+          "pid": 4240,
+          "elapsed_ms": 163.07
+        },
+        "audited_read": {
+          "pid": 16428,
+          "elapsed_ms": 168.82
+        },
+        "recall": {
+          "pid": 4388,
+          "elapsed_ms": 331.32
+        },
+        "archived_evidence": {
+          "pid": 12092,
+          "elapsed_ms": 88.95
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-dogwood",
+      "expected_mask": 1,
+      "retrieved_mask": 1,
+      "prior_mask": 2,
+      "audited_prior_mask": 2,
+      "expected_fact_id": "permit-dogwood-v2",
+      "retrieved_fact_id": "permit-dogwood-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-dogwood grants passage through gate A only (allowed_mask=1).",
+      "prior_fact_id": "permit-dogwood-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-04T00:00:00.000Z",
+        "corrected": "2025-07-04T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-dogwood-v1",
+      "correction_source_event_id": "event-permit-dogwood-v2",
+      "default_fact_ids_for_key": [
+        "permit-dogwood-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-dogwood-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-dogwood-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-dogwood-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-dogwood-v2",
+        "event/event-permit-dogwood-v1",
+        "event/event-permit-dogwood-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 32824,
+        "prior_read": {
+          "pid": 40588,
+          "elapsed_ms": 134.24
+        },
+        "correction_review_pid": 39764,
+        "active_read": {
+          "pid": 5644,
+          "elapsed_ms": 166.9
+        },
+        "audited_read": {
+          "pid": 15380,
+          "elapsed_ms": 188.22
+        },
+        "recall": {
+          "pid": 22320,
+          "elapsed_ms": 370.18
+        },
+        "archived_evidence": {
+          "pid": 42936,
+          "elapsed_ms": 92.93
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-elm",
+      "expected_mask": 3,
+      "retrieved_mask": 3,
+      "prior_mask": 0,
+      "audited_prior_mask": 0,
+      "expected_fact_id": "permit-elm-v2",
+      "retrieved_fact_id": "permit-elm-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-elm grants passage through both gates (allowed_mask=3).",
+      "prior_fact_id": "permit-elm-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-05T00:00:00.000Z",
+        "corrected": "2025-07-05T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-elm-v1",
+      "correction_source_event_id": "event-permit-elm-v2",
+      "default_fact_ids_for_key": [
+        "permit-elm-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-elm-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-elm-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-elm-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-elm-v2",
+        "event/event-permit-elm-v1",
+        "event/event-permit-elm-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 7092,
+        "prior_read": {
+          "pid": 43140,
+          "elapsed_ms": 131.66
+        },
+        "correction_review_pid": 32612,
+        "active_read": {
+          "pid": 5992,
+          "elapsed_ms": 187.22
+        },
+        "audited_read": {
+          "pid": 40892,
+          "elapsed_ms": 167.66
+        },
+        "recall": {
+          "pid": 13332,
+          "elapsed_ms": 347.09
+        },
+        "archived_evidence": {
+          "pid": 20016,
+          "elapsed_ms": 90.0
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-fir",
+      "expected_mask": 1,
+      "retrieved_mask": 1,
+      "prior_mask": 2,
+      "audited_prior_mask": 2,
+      "expected_fact_id": "permit-fir-v2",
+      "retrieved_fact_id": "permit-fir-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-fir grants passage through gate A only (allowed_mask=1).",
+      "prior_fact_id": "permit-fir-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-06T00:00:00.000Z",
+        "corrected": "2025-07-06T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-fir-v1",
+      "correction_source_event_id": "event-permit-fir-v2",
+      "default_fact_ids_for_key": [
+        "permit-fir-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-fir-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-fir-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-fir-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-fir-v2",
+        "event/event-permit-fir-v1",
+        "event/event-permit-fir-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 15480,
+        "prior_read": {
+          "pid": 41364,
+          "elapsed_ms": 135.41
+        },
+        "correction_review_pid": 35156,
+        "active_read": {
+          "pid": 41700,
+          "elapsed_ms": 164.43
+        },
+        "audited_read": {
+          "pid": 40672,
+          "elapsed_ms": 168.22
+        },
+        "recall": {
+          "pid": 44008,
+          "elapsed_ms": 353.77
+        },
+        "archived_evidence": {
+          "pid": 43276,
+          "elapsed_ms": 92.07
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-hawthorn",
+      "expected_mask": 2,
+      "retrieved_mask": 2,
+      "prior_mask": 1,
+      "audited_prior_mask": 1,
+      "expected_fact_id": "permit-hawthorn-v2",
+      "retrieved_fact_id": "permit-hawthorn-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-hawthorn grants passage through gate B only (allowed_mask=2).",
+      "prior_fact_id": "permit-hawthorn-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-07T00:00:00.000Z",
+        "corrected": "2025-07-07T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-hawthorn-v1",
+      "correction_source_event_id": "event-permit-hawthorn-v2",
+      "default_fact_ids_for_key": [
+        "permit-hawthorn-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-hawthorn-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-hawthorn-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-hawthorn-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-hawthorn-v2",
+        "event/event-permit-hawthorn-v1",
+        "event/event-permit-hawthorn-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 21720,
+        "prior_read": {
+          "pid": 9556,
+          "elapsed_ms": 135.9
+        },
+        "correction_review_pid": 14904,
+        "active_read": {
+          "pid": 11340,
+          "elapsed_ms": 179.28
+        },
+        "audited_read": {
+          "pid": 41572,
+          "elapsed_ms": 178.62
+        },
+        "recall": {
+          "pid": 22400,
+          "elapsed_ms": 354.15
+        },
+        "archived_evidence": {
+          "pid": 31356,
+          "elapsed_ms": 89.69
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-juniper",
+      "expected_mask": 0,
+      "retrieved_mask": 0,
+      "prior_mask": 3,
+      "audited_prior_mask": 3,
+      "expected_fact_id": "permit-juniper-v2",
+      "retrieved_fact_id": "permit-juniper-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-juniper grants passage through neither gate (allowed_mask=0).",
+      "prior_fact_id": "permit-juniper-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-08T00:00:00.000Z",
+        "corrected": "2025-07-08T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-juniper-v1",
+      "correction_source_event_id": "event-permit-juniper-v2",
+      "default_fact_ids_for_key": [
+        "permit-juniper-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-juniper-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-juniper-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-juniper-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-juniper-v2",
+        "event/event-permit-juniper-v1",
+        "event/event-permit-juniper-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 43484,
+        "prior_read": {
+          "pid": 24456,
+          "elapsed_ms": 151.48
+        },
+        "correction_review_pid": 15084,
+        "active_read": {
+          "pid": 19764,
+          "elapsed_ms": 173.47
+        },
+        "audited_read": {
+          "pid": 23432,
+          "elapsed_ms": 170.92
+        },
+        "recall": {
+          "pid": 9044,
+          "elapsed_ms": 348.34
+        },
+        "archived_evidence": {
+          "pid": 10704,
+          "elapsed_ms": 86.84
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-larch",
+      "expected_mask": 1,
+      "retrieved_mask": 1,
+      "prior_mask": 2,
+      "audited_prior_mask": 2,
+      "expected_fact_id": "permit-larch-v2",
+      "retrieved_fact_id": "permit-larch-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-larch grants passage through gate A only (allowed_mask=1).",
+      "prior_fact_id": "permit-larch-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-09T00:00:00.000Z",
+        "corrected": "2025-07-09T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-larch-v1",
+      "correction_source_event_id": "event-permit-larch-v2",
+      "default_fact_ids_for_key": [
+        "permit-larch-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-larch-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-larch-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-larch-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-larch-v2",
+        "event/event-permit-larch-v1",
+        "event/event-permit-larch-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 41816,
+        "prior_read": {
+          "pid": 41996,
+          "elapsed_ms": 131.99
+        },
+        "correction_review_pid": 23008,
+        "active_read": {
+          "pid": 32180,
+          "elapsed_ms": 164.8
+        },
+        "audited_read": {
+          "pid": 26400,
+          "elapsed_ms": 172.3
+        },
+        "recall": {
+          "pid": 39528,
+          "elapsed_ms": 351.75
+        },
+        "archived_evidence": {
+          "pid": 40320,
+          "elapsed_ms": 88.69
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-maple",
+      "expected_mask": 2,
+      "retrieved_mask": 2,
+      "prior_mask": 1,
+      "audited_prior_mask": 1,
+      "expected_fact_id": "permit-maple-v2",
+      "retrieved_fact_id": "permit-maple-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-maple grants passage through gate B only (allowed_mask=2).",
+      "prior_fact_id": "permit-maple-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-10T00:00:00.000Z",
+        "corrected": "2025-07-10T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-maple-v1",
+      "correction_source_event_id": "event-permit-maple-v2",
+      "default_fact_ids_for_key": [
+        "permit-maple-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-maple-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-maple-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-maple-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-maple-v2",
+        "event/event-permit-maple-v1",
+        "event/event-permit-maple-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 2380,
+        "prior_read": {
+          "pid": 37660,
+          "elapsed_ms": 136.15
+        },
+        "correction_review_pid": 39940,
+        "active_read": {
+          "pid": 39616,
+          "elapsed_ms": 182.15
+        },
+        "audited_read": {
+          "pid": 22548,
+          "elapsed_ms": 170.42
+        },
+        "recall": {
+          "pid": 40056,
+          "elapsed_ms": 354.55
+        },
+        "archived_evidence": {
+          "pid": 15276,
+          "elapsed_ms": 89.19
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-poplar",
+      "expected_mask": 0,
+      "retrieved_mask": 0,
+      "prior_mask": 3,
+      "audited_prior_mask": 3,
+      "expected_fact_id": "permit-poplar-v2",
+      "retrieved_fact_id": "permit-poplar-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-poplar grants passage through neither gate (allowed_mask=0).",
+      "prior_fact_id": "permit-poplar-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-11T00:00:00.000Z",
+        "corrected": "2025-07-11T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-poplar-v1",
+      "correction_source_event_id": "event-permit-poplar-v2",
+      "default_fact_ids_for_key": [
+        "permit-poplar-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-poplar-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-poplar-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-poplar-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-poplar-v2",
+        "event/event-permit-poplar-v1",
+        "event/event-permit-poplar-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 39888,
+        "prior_read": {
+          "pid": 40692,
+          "elapsed_ms": 139.91
+        },
+        "correction_review_pid": 44748,
+        "active_read": {
+          "pid": 3980,
+          "elapsed_ms": 164.46
+        },
+        "audited_read": {
+          "pid": 22476,
+          "elapsed_ms": 170.77
+        },
+        "recall": {
+          "pid": 25236,
+          "elapsed_ms": 337.64
+        },
+        "archived_evidence": {
+          "pid": 10568,
+          "elapsed_ms": 91.36
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    },
+    {
+      "key": "permit-willow",
+      "expected_mask": 3,
+      "retrieved_mask": 3,
+      "prior_mask": 0,
+      "audited_prior_mask": 0,
+      "expected_fact_id": "permit-willow-v2",
+      "retrieved_fact_id": "permit-willow-v2",
+      "retrieved_status": "active",
+      "retrieved_claim": "permit-willow grants passage through both gates (allowed_mask=3).",
+      "prior_fact_id": "permit-willow-v1",
+      "audited_prior_status": "superseded",
+      "synthetic_observed_dates": {
+        "prior": "2024-01-12T00:00:00.000Z",
+        "corrected": "2025-07-12T00:00:00.000Z"
+      },
+      "prior_source_event_id": "event-permit-willow-v1",
+      "correction_source_event_id": "event-permit-willow-v2",
+      "default_fact_ids_for_key": [
+        "permit-willow-v2"
+      ],
+      "history": [
+        {
+          "id": "permit-willow-v1",
+          "status": "superseded",
+          "supersedes": []
+        },
+        {
+          "id": "permit-willow-v2",
+          "status": "active",
+          "supersedes": [
+            "permit-willow-v1"
+          ]
+        }
+      ],
+      "recall_sources": [
+        "fact/permit-willow-v2",
+        "event/event-permit-willow-v1",
+        "event/event-permit-willow-v2"
+      ],
+      "prior_passage_in_general_recall": true,
+      "processes": {
+        "prior_review_pid": 22536,
+        "prior_read": {
+          "pid": 27228,
+          "elapsed_ms": 136.19
+        },
+        "correction_review_pid": 14292,
+        "active_read": {
+          "pid": 8880,
+          "elapsed_ms": 187.42
+        },
+        "audited_read": {
+          "pid": 27316,
+          "elapsed_ms": 178.08
+        },
+        "recall": {
+          "pid": 8004,
+          "elapsed_ms": 352.79
+        },
+        "archived_evidence": {
+          "pid": 41320,
+          "elapsed_ms": 93.01
+        }
+      },
+      "checks": {
+        "prior_was_active_before_correction": true,
+        "current_active_only": true,
+        "prior_excluded_from_default_facts": true,
+        "history_has_active_and_superseded": true,
+        "prior_evidence_still_available": true,
+        "general_recall_prioritizes_active_catalog_fact": true
+      }
+    }
+  ]
+}

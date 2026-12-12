@@ -1,0 +1,3303 @@
+{
+  "description": "Local deterministic discrete-event experiment for DBA V2.2 section 5.1",
+  "python_version": "3.14.3",
+  "ttl_ms": 100,
+  "scope": {
+    "clock": "Single virtual monotonic clock. Arrival at age exactly equal to TTL is valid.",
+    "history": "Transitive history is represented by one inherited observation timestamp. The two required dynamic samples are the ones the packet actually used.",
+    "version": "All policies require the packet's target revision to match the active revision.",
+    "watermark": "Request sequence assigned at issuance. The watermark tracks accepted sequences within the active revision and resets on revision change.",
+    "oracle": "Named scenario outcomes are assigned in the test data. The delay sweep uses the sum of the specified compute and transport delays.",
+    "limits": "Synthetic timestamps. No real sensor, model, transport, clock-skew or actuator safety behavior is measured."
+  },
+  "revision_changes": {
+    "target_revision_changes_while_old_jobs_are_in_flight": [
+      {
+        "time_ms": 40,
+        "new_revision": 2
+      }
+    ]
+  },
+  "scenario_summary": {
+    "historical_min_revision": {
+      "correct_accept": 9,
+      "correct_reject": 7,
+      "false_reject": 7,
+      "false_accept": 2,
+      "wrong_reject_reason": 0
+    },
+    "historical_min_revision_watermark": {
+      "correct_accept": 9,
+      "correct_reject": 9,
+      "false_reject": 7,
+      "false_accept": 0,
+      "wrong_reject_reason": 0
+    },
+    "required_dynamic_revision": {
+      "correct_accept": 16,
+      "correct_reject": 7,
+      "false_reject": 0,
+      "false_accept": 2,
+      "wrong_reject_reason": 0
+    },
+    "required_dynamic_revision_watermark": {
+      "correct_accept": 16,
+      "correct_reject": 9,
+      "false_reject": 0,
+      "false_accept": 0,
+      "wrong_reject_reason": 0
+    }
+  },
+  "scenario_details": {
+    "historical_min_revision": {
+      "live_refresh_with_inherited_history": [
+        {
+          "event": "first_update",
+          "arrival_ms": 15,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 14
+          },
+          "historical_age_ms": 15,
+          "required_dynamic_age_ms": 5,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_68",
+          "arrival_ms": 68,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 60,
+            "lidar_ms": 62,
+            "inherited_history_ms": 0,
+            "requested_ms": 64,
+            "completed_ms": 67
+          },
+          "historical_age_ms": 68,
+          "required_dynamic_age_ms": 8,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_122",
+          "arrival_ms": 122,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 115,
+            "lidar_ms": 117,
+            "inherited_history_ms": 0,
+            "requested_ms": 118,
+            "completed_ms": 120
+          },
+          "historical_age_ms": 122,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "update_at_185",
+          "arrival_ms": 185,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 176,
+            "lidar_ms": 177,
+            "inherited_history_ms": 0,
+            "requested_ms": 178,
+            "completed_ms": 182
+          },
+          "historical_age_ms": 185,
+          "required_dynamic_age_ms": 9,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "update_at_246",
+          "arrival_ms": 246,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 239,
+            "lidar_ms": 241,
+            "inherited_history_ms": 0,
+            "requested_ms": 242,
+            "completed_ms": 245
+          },
+          "historical_age_ms": 246,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        }
+      ],
+      "lidar_stops_camera_and_inference_continue": [
+        {
+          "event": "both_sensors_initially_fresh",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 30,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 39
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "camera_remains_live",
+          "arrival_ms": 90,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 85,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 86,
+            "completed_ms": 88
+          },
+          "historical_age_ms": 90,
+          "required_dynamic_age_ms": 55,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_99",
+          "arrival_ms": 134,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 128,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 129,
+            "completed_ms": 132
+          },
+          "historical_age_ms": 134,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "last_lidar_sample_age_100",
+          "arrival_ms": 135,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 132,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 133,
+            "completed_ms": 134
+          },
+          "historical_age_ms": 135,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "last_lidar_sample_age_101",
+          "arrival_ms": 136,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 133,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 134,
+            "completed_ms": 135
+          },
+          "historical_age_ms": 136,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "new_inference_from_stale_lidar",
+          "arrival_ms": 162,
+          "packet": {
+            "revision": 1,
+            "sequence": 6,
+            "camera_ms": 160,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 160,
+            "completed_ms": 161
+          },
+          "historical_age_ms": 162,
+          "required_dynamic_age_ms": 127,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "reordering_and_exact_replay_within_ttl": [
+        {
+          "event": "newer_result",
+          "arrival_ms": 30,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 30,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "older_result_delivered_late",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 20
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 30,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "at_or_below_watermark",
+          "actual": "accept"
+        },
+        {
+          "event": "exact_replay_of_newer_result",
+          "arrival_ms": 45,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 45,
+          "required_dynamic_age_ms": 25,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "at_or_below_watermark",
+          "actual": "accept"
+        },
+        {
+          "event": "next_result",
+          "arrival_ms": 48,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 44,
+            "lidar_ms": 45,
+            "inherited_history_ms": 0,
+            "requested_ms": 46,
+            "completed_ms": 47
+          },
+          "historical_age_ms": 48,
+          "required_dynamic_age_ms": 4,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ],
+      "target_revision_changes_while_old_jobs_are_in_flight": [
+        {
+          "event": "old_target_initial_result",
+          "arrival_ms": 12,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 5,
+            "lidar_ms": 8,
+            "inherited_history_ms": 0,
+            "requested_ms": 9,
+            "completed_ms": 11
+          },
+          "historical_age_ms": 12,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_before_any_new_result",
+          "arrival_ms": 51,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 25,
+            "lidar_ms": 26,
+            "inherited_history_ms": 0,
+            "requested_ms": 27,
+            "completed_ms": 50
+          },
+          "historical_age_ms": 51,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        },
+        {
+          "event": "new_target_can_restart_sequence",
+          "arrival_ms": 54,
+          "packet": {
+            "revision": 2,
+            "sequence": 1,
+            "camera_ms": 41,
+            "lidar_ms": 42,
+            "inherited_history_ms": 0,
+            "requested_ms": 43,
+            "completed_ms": 53
+          },
+          "historical_age_ms": 54,
+          "required_dynamic_age_ms": 13,
+          "active_revision": 2,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_after_new_result",
+          "arrival_ms": 59,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 33,
+            "lidar_ms": 34,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 58
+          },
+          "historical_age_ms": 59,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        }
+      ],
+      "slow_computation_and_slow_delivery_on_current_target": [
+        {
+          "event": "total_age_99",
+          "arrival_ms": 299,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 200,
+            "lidar_ms": 202,
+            "inherited_history_ms": 200,
+            "requested_ms": 203,
+            "completed_ms": 299
+          },
+          "historical_age_ms": 99,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "total_age_100",
+          "arrival_ms": 340,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 240,
+            "lidar_ms": 241,
+            "inherited_history_ms": 200,
+            "requested_ms": 243,
+            "completed_ms": 340
+          },
+          "historical_age_ms": 140,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "late_at_computation_completion",
+          "arrival_ms": 381,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 280,
+            "lidar_ms": 281,
+            "inherited_history_ms": 200,
+            "requested_ms": 283,
+            "completed_ms": 381
+          },
+          "historical_age_ms": 181,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "expires_while_in_transit",
+          "arrival_ms": 421,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 320,
+            "lidar_ms": 321,
+            "inherited_history_ms": 200,
+            "requested_ms": 323,
+            "completed_ms": 400
+          },
+          "historical_age_ms": 221,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "expired_higher_sequence_cannot_advance_watermark": [
+        {
+          "event": "higher_sequence_used_older_cached_samples",
+          "arrival_ms": 101,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 0,
+            "lidar_ms": 0,
+            "inherited_history_ms": 0,
+            "requested_ms": 40,
+            "completed_ms": 100
+          },
+          "historical_age_ms": 101,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "lower_sequence_still_fresh",
+          "arrival_ms": 102,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 35,
+            "lidar_ms": 37,
+            "inherited_history_ms": 0,
+            "requested_ms": 38,
+            "completed_ms": 97
+          },
+          "historical_age_ms": 102,
+          "required_dynamic_age_ms": 67,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "expired"
+        }
+      ]
+    },
+    "historical_min_revision_watermark": {
+      "live_refresh_with_inherited_history": [
+        {
+          "event": "first_update",
+          "arrival_ms": 15,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 14
+          },
+          "historical_age_ms": 15,
+          "required_dynamic_age_ms": 5,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_68",
+          "arrival_ms": 68,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 60,
+            "lidar_ms": 62,
+            "inherited_history_ms": 0,
+            "requested_ms": 64,
+            "completed_ms": 67
+          },
+          "historical_age_ms": 68,
+          "required_dynamic_age_ms": 8,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_122",
+          "arrival_ms": 122,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 115,
+            "lidar_ms": 117,
+            "inherited_history_ms": 0,
+            "requested_ms": 118,
+            "completed_ms": 120
+          },
+          "historical_age_ms": 122,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "update_at_185",
+          "arrival_ms": 185,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 176,
+            "lidar_ms": 177,
+            "inherited_history_ms": 0,
+            "requested_ms": 178,
+            "completed_ms": 182
+          },
+          "historical_age_ms": 185,
+          "required_dynamic_age_ms": 9,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "update_at_246",
+          "arrival_ms": 246,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 239,
+            "lidar_ms": 241,
+            "inherited_history_ms": 0,
+            "requested_ms": 242,
+            "completed_ms": 245
+          },
+          "historical_age_ms": 246,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "expired"
+        }
+      ],
+      "lidar_stops_camera_and_inference_continue": [
+        {
+          "event": "both_sensors_initially_fresh",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 30,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 39
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "camera_remains_live",
+          "arrival_ms": 90,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 85,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 86,
+            "completed_ms": 88
+          },
+          "historical_age_ms": 90,
+          "required_dynamic_age_ms": 55,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_99",
+          "arrival_ms": 134,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 128,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 129,
+            "completed_ms": 132
+          },
+          "historical_age_ms": 134,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "last_lidar_sample_age_100",
+          "arrival_ms": 135,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 132,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 133,
+            "completed_ms": 134
+          },
+          "historical_age_ms": 135,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "last_lidar_sample_age_101",
+          "arrival_ms": 136,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 133,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 134,
+            "completed_ms": 135
+          },
+          "historical_age_ms": 136,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "new_inference_from_stale_lidar",
+          "arrival_ms": 162,
+          "packet": {
+            "revision": 1,
+            "sequence": 6,
+            "camera_ms": 160,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 160,
+            "completed_ms": 161
+          },
+          "historical_age_ms": 162,
+          "required_dynamic_age_ms": 127,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "reordering_and_exact_replay_within_ttl": [
+        {
+          "event": "newer_result",
+          "arrival_ms": 30,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 30,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "older_result_delivered_late",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 20
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 30,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "at_or_below_watermark",
+          "actual": "at_or_below_watermark"
+        },
+        {
+          "event": "exact_replay_of_newer_result",
+          "arrival_ms": 45,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 45,
+          "required_dynamic_age_ms": 25,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "at_or_below_watermark",
+          "actual": "at_or_below_watermark"
+        },
+        {
+          "event": "next_result",
+          "arrival_ms": 48,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 44,
+            "lidar_ms": 45,
+            "inherited_history_ms": 0,
+            "requested_ms": 46,
+            "completed_ms": 47
+          },
+          "historical_age_ms": 48,
+          "required_dynamic_age_ms": 4,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 3,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ],
+      "target_revision_changes_while_old_jobs_are_in_flight": [
+        {
+          "event": "old_target_initial_result",
+          "arrival_ms": 12,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 5,
+            "lidar_ms": 8,
+            "inherited_history_ms": 0,
+            "requested_ms": 9,
+            "completed_ms": 11
+          },
+          "historical_age_ms": 12,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_before_any_new_result",
+          "arrival_ms": 51,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 25,
+            "lidar_ms": 26,
+            "inherited_history_ms": 0,
+            "requested_ms": 27,
+            "completed_ms": 50
+          },
+          "historical_age_ms": 51,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": 0,
+          "watermark_after": 0,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        },
+        {
+          "event": "new_target_can_restart_sequence",
+          "arrival_ms": 54,
+          "packet": {
+            "revision": 2,
+            "sequence": 1,
+            "camera_ms": 41,
+            "lidar_ms": 42,
+            "inherited_history_ms": 0,
+            "requested_ms": 43,
+            "completed_ms": 53
+          },
+          "historical_age_ms": 54,
+          "required_dynamic_age_ms": 13,
+          "active_revision": 2,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_after_new_result",
+          "arrival_ms": 59,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 33,
+            "lidar_ms": 34,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 58
+          },
+          "historical_age_ms": 59,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": 1,
+          "watermark_after": 1,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        }
+      ],
+      "slow_computation_and_slow_delivery_on_current_target": [
+        {
+          "event": "total_age_99",
+          "arrival_ms": 299,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 200,
+            "lidar_ms": 202,
+            "inherited_history_ms": 200,
+            "requested_ms": 203,
+            "completed_ms": 299
+          },
+          "historical_age_ms": 99,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "total_age_100",
+          "arrival_ms": 340,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 240,
+            "lidar_ms": 241,
+            "inherited_history_ms": 200,
+            "requested_ms": 243,
+            "completed_ms": 340
+          },
+          "historical_age_ms": 140,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "expired"
+        },
+        {
+          "event": "late_at_computation_completion",
+          "arrival_ms": 381,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 280,
+            "lidar_ms": 281,
+            "inherited_history_ms": 200,
+            "requested_ms": 283,
+            "completed_ms": 381
+          },
+          "historical_age_ms": 181,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 1,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "expires_while_in_transit",
+          "arrival_ms": 421,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 320,
+            "lidar_ms": 321,
+            "inherited_history_ms": 200,
+            "requested_ms": 323,
+            "completed_ms": 400
+          },
+          "historical_age_ms": 221,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 1,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "expired_higher_sequence_cannot_advance_watermark": [
+        {
+          "event": "higher_sequence_used_older_cached_samples",
+          "arrival_ms": 101,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 0,
+            "lidar_ms": 0,
+            "inherited_history_ms": 0,
+            "requested_ms": 40,
+            "completed_ms": 100
+          },
+          "historical_age_ms": 101,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 0,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "lower_sequence_still_fresh",
+          "arrival_ms": 102,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 35,
+            "lidar_ms": 37,
+            "inherited_history_ms": 0,
+            "requested_ms": 38,
+            "completed_ms": 97
+          },
+          "historical_age_ms": 102,
+          "required_dynamic_age_ms": 67,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 0,
+          "expected": "accept",
+          "actual": "expired"
+        }
+      ]
+    },
+    "required_dynamic_revision": {
+      "live_refresh_with_inherited_history": [
+        {
+          "event": "first_update",
+          "arrival_ms": 15,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 14
+          },
+          "historical_age_ms": 15,
+          "required_dynamic_age_ms": 5,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_68",
+          "arrival_ms": 68,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 60,
+            "lidar_ms": 62,
+            "inherited_history_ms": 0,
+            "requested_ms": 64,
+            "completed_ms": 67
+          },
+          "historical_age_ms": 68,
+          "required_dynamic_age_ms": 8,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_122",
+          "arrival_ms": 122,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 115,
+            "lidar_ms": 117,
+            "inherited_history_ms": 0,
+            "requested_ms": 118,
+            "completed_ms": 120
+          },
+          "historical_age_ms": 122,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_185",
+          "arrival_ms": 185,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 176,
+            "lidar_ms": 177,
+            "inherited_history_ms": 0,
+            "requested_ms": 178,
+            "completed_ms": 182
+          },
+          "historical_age_ms": 185,
+          "required_dynamic_age_ms": 9,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_246",
+          "arrival_ms": 246,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 239,
+            "lidar_ms": 241,
+            "inherited_history_ms": 0,
+            "requested_ms": 242,
+            "completed_ms": 245
+          },
+          "historical_age_ms": 246,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ],
+      "lidar_stops_camera_and_inference_continue": [
+        {
+          "event": "both_sensors_initially_fresh",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 30,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 39
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "camera_remains_live",
+          "arrival_ms": 90,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 85,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 86,
+            "completed_ms": 88
+          },
+          "historical_age_ms": 90,
+          "required_dynamic_age_ms": 55,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_99",
+          "arrival_ms": 134,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 128,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 129,
+            "completed_ms": 132
+          },
+          "historical_age_ms": 134,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_100",
+          "arrival_ms": 135,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 132,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 133,
+            "completed_ms": 134
+          },
+          "historical_age_ms": 135,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_101",
+          "arrival_ms": 136,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 133,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 134,
+            "completed_ms": 135
+          },
+          "historical_age_ms": 136,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "new_inference_from_stale_lidar",
+          "arrival_ms": 162,
+          "packet": {
+            "revision": 1,
+            "sequence": 6,
+            "camera_ms": 160,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 160,
+            "completed_ms": 161
+          },
+          "historical_age_ms": 162,
+          "required_dynamic_age_ms": 127,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "reordering_and_exact_replay_within_ttl": [
+        {
+          "event": "newer_result",
+          "arrival_ms": 30,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 30,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "older_result_delivered_late",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 20
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 30,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "at_or_below_watermark",
+          "actual": "accept"
+        },
+        {
+          "event": "exact_replay_of_newer_result",
+          "arrival_ms": 45,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 45,
+          "required_dynamic_age_ms": 25,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "at_or_below_watermark",
+          "actual": "accept"
+        },
+        {
+          "event": "next_result",
+          "arrival_ms": 48,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 44,
+            "lidar_ms": 45,
+            "inherited_history_ms": 0,
+            "requested_ms": 46,
+            "completed_ms": 47
+          },
+          "historical_age_ms": 48,
+          "required_dynamic_age_ms": 4,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ],
+      "target_revision_changes_while_old_jobs_are_in_flight": [
+        {
+          "event": "old_target_initial_result",
+          "arrival_ms": 12,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 5,
+            "lidar_ms": 8,
+            "inherited_history_ms": 0,
+            "requested_ms": 9,
+            "completed_ms": 11
+          },
+          "historical_age_ms": 12,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_before_any_new_result",
+          "arrival_ms": 51,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 25,
+            "lidar_ms": 26,
+            "inherited_history_ms": 0,
+            "requested_ms": 27,
+            "completed_ms": 50
+          },
+          "historical_age_ms": 51,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        },
+        {
+          "event": "new_target_can_restart_sequence",
+          "arrival_ms": 54,
+          "packet": {
+            "revision": 2,
+            "sequence": 1,
+            "camera_ms": 41,
+            "lidar_ms": 42,
+            "inherited_history_ms": 0,
+            "requested_ms": 43,
+            "completed_ms": 53
+          },
+          "historical_age_ms": 54,
+          "required_dynamic_age_ms": 13,
+          "active_revision": 2,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_after_new_result",
+          "arrival_ms": 59,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 33,
+            "lidar_ms": 34,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 58
+          },
+          "historical_age_ms": 59,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        }
+      ],
+      "slow_computation_and_slow_delivery_on_current_target": [
+        {
+          "event": "total_age_99",
+          "arrival_ms": 299,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 200,
+            "lidar_ms": 202,
+            "inherited_history_ms": 200,
+            "requested_ms": 203,
+            "completed_ms": 299
+          },
+          "historical_age_ms": 99,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "total_age_100",
+          "arrival_ms": 340,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 240,
+            "lidar_ms": 241,
+            "inherited_history_ms": 200,
+            "requested_ms": 243,
+            "completed_ms": 340
+          },
+          "historical_age_ms": 140,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "late_at_computation_completion",
+          "arrival_ms": 381,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 280,
+            "lidar_ms": 281,
+            "inherited_history_ms": 200,
+            "requested_ms": 283,
+            "completed_ms": 381
+          },
+          "historical_age_ms": 181,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "expires_while_in_transit",
+          "arrival_ms": 421,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 320,
+            "lidar_ms": 321,
+            "inherited_history_ms": 200,
+            "requested_ms": 323,
+            "completed_ms": 400
+          },
+          "historical_age_ms": 221,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "expired_higher_sequence_cannot_advance_watermark": [
+        {
+          "event": "higher_sequence_used_older_cached_samples",
+          "arrival_ms": 101,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 0,
+            "lidar_ms": 0,
+            "inherited_history_ms": 0,
+            "requested_ms": 40,
+            "completed_ms": 100
+          },
+          "historical_age_ms": 101,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "lower_sequence_still_fresh",
+          "arrival_ms": 102,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 35,
+            "lidar_ms": 37,
+            "inherited_history_ms": 0,
+            "requested_ms": 38,
+            "completed_ms": 97
+          },
+          "historical_age_ms": 102,
+          "required_dynamic_age_ms": 67,
+          "active_revision": 1,
+          "watermark_before": null,
+          "watermark_after": null,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ]
+    },
+    "required_dynamic_revision_watermark": {
+      "live_refresh_with_inherited_history": [
+        {
+          "event": "first_update",
+          "arrival_ms": 15,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 14
+          },
+          "historical_age_ms": 15,
+          "required_dynamic_age_ms": 5,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_68",
+          "arrival_ms": 68,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 60,
+            "lidar_ms": 62,
+            "inherited_history_ms": 0,
+            "requested_ms": 64,
+            "completed_ms": 67
+          },
+          "historical_age_ms": 68,
+          "required_dynamic_age_ms": 8,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_122",
+          "arrival_ms": 122,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 115,
+            "lidar_ms": 117,
+            "inherited_history_ms": 0,
+            "requested_ms": 118,
+            "completed_ms": 120
+          },
+          "historical_age_ms": 122,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 3,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_185",
+          "arrival_ms": 185,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 176,
+            "lidar_ms": 177,
+            "inherited_history_ms": 0,
+            "requested_ms": 178,
+            "completed_ms": 182
+          },
+          "historical_age_ms": 185,
+          "required_dynamic_age_ms": 9,
+          "active_revision": 1,
+          "watermark_before": 3,
+          "watermark_after": 4,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "update_at_246",
+          "arrival_ms": 246,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 239,
+            "lidar_ms": 241,
+            "inherited_history_ms": 0,
+            "requested_ms": 242,
+            "completed_ms": 245
+          },
+          "historical_age_ms": 246,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": 4,
+          "watermark_after": 5,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ],
+      "lidar_stops_camera_and_inference_continue": [
+        {
+          "event": "both_sensors_initially_fresh",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 30,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 39
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "camera_remains_live",
+          "arrival_ms": 90,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 85,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 86,
+            "completed_ms": 88
+          },
+          "historical_age_ms": 90,
+          "required_dynamic_age_ms": 55,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_99",
+          "arrival_ms": 134,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 128,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 129,
+            "completed_ms": 132
+          },
+          "historical_age_ms": 134,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 3,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_100",
+          "arrival_ms": 135,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 132,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 133,
+            "completed_ms": 134
+          },
+          "historical_age_ms": 135,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": 3,
+          "watermark_after": 4,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "last_lidar_sample_age_101",
+          "arrival_ms": 136,
+          "packet": {
+            "revision": 1,
+            "sequence": 5,
+            "camera_ms": 133,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 134,
+            "completed_ms": 135
+          },
+          "historical_age_ms": 136,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 4,
+          "watermark_after": 4,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "new_inference_from_stale_lidar",
+          "arrival_ms": 162,
+          "packet": {
+            "revision": 1,
+            "sequence": 6,
+            "camera_ms": 160,
+            "lidar_ms": 35,
+            "inherited_history_ms": 0,
+            "requested_ms": 160,
+            "completed_ms": 161
+          },
+          "historical_age_ms": 162,
+          "required_dynamic_age_ms": 127,
+          "active_revision": 1,
+          "watermark_before": 4,
+          "watermark_after": 4,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "reordering_and_exact_replay_within_ttl": [
+        {
+          "event": "newer_result",
+          "arrival_ms": 30,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 30,
+          "required_dynamic_age_ms": 10,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "older_result_delivered_late",
+          "arrival_ms": 40,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 10,
+            "lidar_ms": 12,
+            "inherited_history_ms": 0,
+            "requested_ms": 13,
+            "completed_ms": 20
+          },
+          "historical_age_ms": 40,
+          "required_dynamic_age_ms": 30,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "at_or_below_watermark",
+          "actual": "at_or_below_watermark"
+        },
+        {
+          "event": "exact_replay_of_newer_result",
+          "arrival_ms": 45,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 20,
+            "lidar_ms": 22,
+            "inherited_history_ms": 0,
+            "requested_ms": 23,
+            "completed_ms": 25
+          },
+          "historical_age_ms": 45,
+          "required_dynamic_age_ms": 25,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "at_or_below_watermark",
+          "actual": "at_or_below_watermark"
+        },
+        {
+          "event": "next_result",
+          "arrival_ms": 48,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 44,
+            "lidar_ms": 45,
+            "inherited_history_ms": 0,
+            "requested_ms": 46,
+            "completed_ms": 47
+          },
+          "historical_age_ms": 48,
+          "required_dynamic_age_ms": 4,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 3,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ],
+      "target_revision_changes_while_old_jobs_are_in_flight": [
+        {
+          "event": "old_target_initial_result",
+          "arrival_ms": 12,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 5,
+            "lidar_ms": 8,
+            "inherited_history_ms": 0,
+            "requested_ms": 9,
+            "completed_ms": 11
+          },
+          "historical_age_ms": 12,
+          "required_dynamic_age_ms": 7,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_before_any_new_result",
+          "arrival_ms": 51,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 25,
+            "lidar_ms": 26,
+            "inherited_history_ms": 0,
+            "requested_ms": 27,
+            "completed_ms": 50
+          },
+          "historical_age_ms": 51,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": 0,
+          "watermark_after": 0,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        },
+        {
+          "event": "new_target_can_restart_sequence",
+          "arrival_ms": 54,
+          "packet": {
+            "revision": 2,
+            "sequence": 1,
+            "camera_ms": 41,
+            "lidar_ms": 42,
+            "inherited_history_ms": 0,
+            "requested_ms": 43,
+            "completed_ms": 53
+          },
+          "historical_age_ms": 54,
+          "required_dynamic_age_ms": 13,
+          "active_revision": 2,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "old_target_result_after_new_result",
+          "arrival_ms": 59,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 33,
+            "lidar_ms": 34,
+            "inherited_history_ms": 0,
+            "requested_ms": 36,
+            "completed_ms": 58
+          },
+          "historical_age_ms": 59,
+          "required_dynamic_age_ms": 26,
+          "active_revision": 2,
+          "watermark_before": 1,
+          "watermark_after": 1,
+          "expected": "wrong_revision",
+          "actual": "wrong_revision"
+        }
+      ],
+      "slow_computation_and_slow_delivery_on_current_target": [
+        {
+          "event": "total_age_99",
+          "arrival_ms": 299,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 200,
+            "lidar_ms": 202,
+            "inherited_history_ms": 200,
+            "requested_ms": 203,
+            "completed_ms": 299
+          },
+          "historical_age_ms": 99,
+          "required_dynamic_age_ms": 99,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "total_age_100",
+          "arrival_ms": 340,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 240,
+            "lidar_ms": 241,
+            "inherited_history_ms": 200,
+            "requested_ms": 243,
+            "completed_ms": 340
+          },
+          "historical_age_ms": 140,
+          "required_dynamic_age_ms": 100,
+          "active_revision": 1,
+          "watermark_before": 1,
+          "watermark_after": 2,
+          "expected": "accept",
+          "actual": "accept"
+        },
+        {
+          "event": "late_at_computation_completion",
+          "arrival_ms": 381,
+          "packet": {
+            "revision": 1,
+            "sequence": 3,
+            "camera_ms": 280,
+            "lidar_ms": 281,
+            "inherited_history_ms": 200,
+            "requested_ms": 283,
+            "completed_ms": 381
+          },
+          "historical_age_ms": 181,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "expires_while_in_transit",
+          "arrival_ms": 421,
+          "packet": {
+            "revision": 1,
+            "sequence": 4,
+            "camera_ms": 320,
+            "lidar_ms": 321,
+            "inherited_history_ms": 200,
+            "requested_ms": 323,
+            "completed_ms": 400
+          },
+          "historical_age_ms": 221,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 2,
+          "watermark_after": 2,
+          "expected": "expired",
+          "actual": "expired"
+        }
+      ],
+      "expired_higher_sequence_cannot_advance_watermark": [
+        {
+          "event": "higher_sequence_used_older_cached_samples",
+          "arrival_ms": 101,
+          "packet": {
+            "revision": 1,
+            "sequence": 2,
+            "camera_ms": 0,
+            "lidar_ms": 0,
+            "inherited_history_ms": 0,
+            "requested_ms": 40,
+            "completed_ms": 100
+          },
+          "historical_age_ms": 101,
+          "required_dynamic_age_ms": 101,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 0,
+          "expected": "expired",
+          "actual": "expired"
+        },
+        {
+          "event": "lower_sequence_still_fresh",
+          "arrival_ms": 102,
+          "packet": {
+            "revision": 1,
+            "sequence": 1,
+            "camera_ms": 35,
+            "lidar_ms": 37,
+            "inherited_history_ms": 0,
+            "requested_ms": 38,
+            "completed_ms": 97
+          },
+          "historical_age_ms": 102,
+          "required_dynamic_age_ms": 67,
+          "active_revision": 1,
+          "watermark_before": 0,
+          "watermark_after": 1,
+          "expected": "accept",
+          "actual": "accept"
+        }
+      ]
+    }
+  },
+  "delay_sweep": {
+    "compute_delays_ms": [
+      0,
+      1,
+      25,
+      50,
+      75,
+      99,
+      100,
+      101,
+      150
+    ],
+    "transport_delays_ms": [
+      0,
+      1,
+      10,
+      25,
+      50,
+      75,
+      100,
+      101
+    ],
+    "counts_by_active_revision": {
+      "1": {
+        "correct_accept": 31,
+        "correct_reject": 41,
+        "false_reject": 0,
+        "false_accept": 0,
+        "wrong_reject_reason": 0
+      },
+      "2": {
+        "correct_accept": 0,
+        "correct_reject": 72,
+        "false_reject": 0,
+        "false_accept": 0,
+        "wrong_reject_reason": 0
+      }
+    },
+    "cases": [
+      {
+        "compute_ms": 0,
+        "transport_ms": 0,
+        "total_age_ms": 0,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 0,
+        "total_age_ms": 0,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 1,
+        "total_age_ms": 1,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 1,
+        "total_age_ms": 1,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 10,
+        "total_age_ms": 10,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 10,
+        "total_age_ms": 10,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 25,
+        "total_age_ms": 25,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 25,
+        "total_age_ms": 25,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 50,
+        "total_age_ms": 50,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 50,
+        "total_age_ms": 50,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 75,
+        "total_age_ms": 75,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 75,
+        "total_age_ms": 75,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 100,
+        "total_age_ms": 100,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 100,
+        "total_age_ms": 100,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 101,
+        "total_age_ms": 101,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 0,
+        "transport_ms": 101,
+        "total_age_ms": 101,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 0,
+        "total_age_ms": 1,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 0,
+        "total_age_ms": 1,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 1,
+        "total_age_ms": 2,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 1,
+        "total_age_ms": 2,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 10,
+        "total_age_ms": 11,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 10,
+        "total_age_ms": 11,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 25,
+        "total_age_ms": 26,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 25,
+        "total_age_ms": 26,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 50,
+        "total_age_ms": 51,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 50,
+        "total_age_ms": 51,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 75,
+        "total_age_ms": 76,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 75,
+        "total_age_ms": 76,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 100,
+        "total_age_ms": 101,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 100,
+        "total_age_ms": 101,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 101,
+        "total_age_ms": 102,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 1,
+        "transport_ms": 101,
+        "total_age_ms": 102,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 0,
+        "total_age_ms": 25,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 0,
+        "total_age_ms": 25,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 1,
+        "total_age_ms": 26,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 1,
+        "total_age_ms": 26,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 10,
+        "total_age_ms": 35,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 10,
+        "total_age_ms": 35,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 25,
+        "total_age_ms": 50,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 25,
+        "total_age_ms": 50,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 50,
+        "total_age_ms": 75,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 50,
+        "total_age_ms": 75,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 75,
+        "total_age_ms": 100,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 75,
+        "total_age_ms": 100,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 100,
+        "total_age_ms": 125,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 100,
+        "total_age_ms": 125,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 101,
+        "total_age_ms": 126,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 25,
+        "transport_ms": 101,
+        "total_age_ms": 126,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 0,
+        "total_age_ms": 50,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 0,
+        "total_age_ms": 50,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 1,
+        "total_age_ms": 51,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 1,
+        "total_age_ms": 51,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 10,
+        "total_age_ms": 60,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 10,
+        "total_age_ms": 60,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 25,
+        "total_age_ms": 75,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 25,
+        "total_age_ms": 75,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 50,
+        "total_age_ms": 100,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 50,
+        "total_age_ms": 100,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 75,
+        "total_age_ms": 125,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 75,
+        "total_age_ms": 125,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 100,
+        "total_age_ms": 150,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 100,
+        "total_age_ms": 150,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 101,
+        "total_age_ms": 151,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 50,
+        "transport_ms": 101,
+        "total_age_ms": 151,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 0,
+        "total_age_ms": 75,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 0,
+        "total_age_ms": 75,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 1,
+        "total_age_ms": 76,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 1,
+        "total_age_ms": 76,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 10,
+        "total_age_ms": 85,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 10,
+        "total_age_ms": 85,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 25,
+        "total_age_ms": 100,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 25,
+        "total_age_ms": 100,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 50,
+        "total_age_ms": 125,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 50,
+        "total_age_ms": 125,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 75,
+        "total_age_ms": 150,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 75,
+        "total_age_ms": 150,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 100,
+        "total_age_ms": 175,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 100,
+        "total_age_ms": 175,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 101,
+        "total_age_ms": 176,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 75,
+        "transport_ms": 101,
+        "total_age_ms": 176,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 0,
+        "total_age_ms": 99,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 0,
+        "total_age_ms": 99,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 1,
+        "total_age_ms": 100,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 1,
+        "total_age_ms": 100,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 10,
+        "total_age_ms": 109,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 10,
+        "total_age_ms": 109,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 25,
+        "total_age_ms": 124,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 25,
+        "total_age_ms": 124,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 50,
+        "total_age_ms": 149,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 50,
+        "total_age_ms": 149,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 75,
+        "total_age_ms": 174,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 75,
+        "total_age_ms": 174,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 100,
+        "total_age_ms": 199,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 100,
+        "total_age_ms": 199,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 101,
+        "total_age_ms": 200,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 99,
+        "transport_ms": 101,
+        "total_age_ms": 200,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 0,
+        "total_age_ms": 100,
+        "active_revision": 1,
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 0,
+        "total_age_ms": 100,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 1,
+        "total_age_ms": 101,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 1,
+        "total_age_ms": 101,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 10,
+        "total_age_ms": 110,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 10,
+        "total_age_ms": 110,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 25,
+        "total_age_ms": 125,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 25,
+        "total_age_ms": 125,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 50,
+        "total_age_ms": 150,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 50,
+        "total_age_ms": 150,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 75,
+        "total_age_ms": 175,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 75,
+        "total_age_ms": 175,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 100,
+        "total_age_ms": 200,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 100,
+        "total_age_ms": 200,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 101,
+        "total_age_ms": 201,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 100,
+        "transport_ms": 101,
+        "total_age_ms": 201,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 0,
+        "total_age_ms": 101,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 0,
+        "total_age_ms": 101,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 1,
+        "total_age_ms": 102,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 1,
+        "total_age_ms": 102,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 10,
+        "total_age_ms": 111,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 10,
+        "total_age_ms": 111,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 25,
+        "total_age_ms": 126,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 25,
+        "total_age_ms": 126,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 50,
+        "total_age_ms": 151,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 50,
+        "total_age_ms": 151,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 75,
+        "total_age_ms": 176,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 75,
+        "total_age_ms": 176,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 100,
+        "total_age_ms": 201,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 100,
+        "total_age_ms": 201,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 101,
+        "total_age_ms": 202,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 101,
+        "transport_ms": 101,
+        "total_age_ms": 202,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 0,
+        "total_age_ms": 150,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 0,
+        "total_age_ms": 150,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 1,
+        "total_age_ms": 151,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 1,
+        "total_age_ms": 151,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 10,
+        "total_age_ms": 160,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 10,
+        "total_age_ms": 160,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 25,
+        "total_age_ms": 175,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 25,
+        "total_age_ms": 175,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 50,
+        "total_age_ms": 200,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 50,
+        "total_age_ms": 200,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 75,
+        "total_age_ms": 225,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 75,
+        "total_age_ms": 225,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 100,
+        "total_age_ms": 250,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 100,
+        "total_age_ms": 250,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 101,
+        "total_age_ms": 251,
+        "active_revision": 1,
+        "expected": "expired",
+        "actual": "expired"
+      },
+      {
+        "compute_ms": 150,
+        "transport_ms": 101,
+        "total_age_ms": 251,
+        "active_revision": 2,
+        "expected": "wrong_revision",
+        "actual": "wrong_revision"
+      }
+    ]
+  },
+  "checks_passed": true
+}

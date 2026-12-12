@@ -1,0 +1,6 @@
+*.docx binary
+*.pt binary
+experiments/dba-v22-local/*.py text eol=lf
+experiments/dba-v22-local/*_results.json -text
+vendor/dsh-memory-dba/** -text
+

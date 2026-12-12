@@ -1,0 +1,108 @@
+{
+  "experiment_dir": "experiments/dba-v22-local",
+  "entries": [
+    {
+      "script": "live_token_experiment.py",
+      "result": "live_token_results.json",
+      "script_sha256": "d75954ca5e546431905d28ef66b47e60ba76c681904e44dba625dfb9d4a5f6fb",
+      "result_sha256": "527b4ab581035183036c2a34d2fa96e635488384ce05583057cbabd7e28a2394"
+    },
+    {
+      "script": "notebook_role_experiment.py",
+      "result": "notebook_role_results.json",
+      "script_sha256": "e679786d530fb808af987e82a7e3c13941511f2b3a0c1947bc76ac7c10f3fbe0",
+      "original_script_sha256": "987ec7362fcc20f53d108ea78fb121c91111bd909a6e964fb3ac30c5a8af9617",
+      "result_sha256": "501781960caa0c481d03ef2f12bf1ee16fc404ced622bc2cfc4bb639c4444ae2",
+      "original_result_sha256": "01363740b270594f78ca1e901667b5ddf05b7886783d5f656cbc8e50662a97ae"
+    },
+    {
+      "script": "role_split_experiment.py",
+      "result": "role_split_results.json",
+      "script_sha256": "4344d8e389b5cd375655d5e8beb8ee1fff8ac1f77091295d71be857b2e1b211e",
+      "original_script_sha256": "525a6b8b8b17df3d57b41e4943ce80f0b973573f1d7a87097cd7a6a49151f445",
+      "result_sha256": "b540316a543cb71e8412061c066255704dcbb1de5768dfdb4ff4fdcf7aca3c97",
+      "original_result_sha256": "cfe2555e78d7d997a3b0a554c70596061da3594d30863ad8e3182a88ce0e3f65"
+    },
+    {
+      "script": "grid_experiment.py",
+      "result": "grid_results.json",
+      "script_sha256": "86698e20e70e8ddde96679269bf819f9129d953ab45f4f62ab5904d87ed9a325",
+      "original_script_sha256": "4640de7724138d760b90b4454bd9388d1f6bbb89896b7d804d2f7bb6895f0577",
+      "result_sha256": "1f3548d7df7408cf8cd855b1857e935540cf16f8ff187cb5726c76f46c152a1b",
+      "original_result_sha256": "8e80a253685669247afa5485976808555b6c4a57b3fe2e915ae519070127f6f0"
+    },
+    {
+      "script": "memory_probe.py",
+      "result": "memory_probe_results.json",
+      "script_sha256": "8126f8c834ee601b76a214a3e97ce71c14938bc24ab5c91c99cd259145881302",
+      "result_sha256": "fc4138b54ed6ee16da2ae098e8e0dbcd04e19bef8a0c863a115d93a8334549a7"
+    },
+    {
+      "script": "vision_bridge_experiment.py",
+      "result": "vision_bridge_results.json",
+      "script_sha256": "93ee1ed258d12322bec55bff2b1931c5e25419ad74265e183d6689cbbb51df10",
+      "result_sha256": "66f7630f125bbf4a6c945d344e99310f882facd731fd7d97cc03a1c3ebee4883"
+    },
+    {
+      "script": "vision_resolution_sweep.py",
+      "result": "vision_resolution_results.json",
+      "script_sha256": "30b6fbe395945e9d8a8c1eb6fcbb53ce5a5aaf0d0f06c7e451073cddca02a049",
+      "result_sha256": "0cc3875e1dcec87d5378af0419c918ce3dd43f70e49c565573527df8038aabcc"
+    },
+    {
+      "script": "vision_latent_count_experiment.py",
+      "result": "vision_latent_count_results.json",
+      "script_sha256": "ecaf726ef9dcc018a1d81a5e25948a9a600162b008eefb2452e026026e25acf7",
+      "result_sha256": "091d26ebafef96a638c0f5b2e93542994bca8be73fe06f4fa9e0683f62322dcf"
+    },
+    {
+      "script": "vision_latent_cascade_experiment.py",
+      "result": "vision_latent_cascade_results.json",
+      "script_sha256": "84348756deb4303bc0d7373ccb9e9024d196d068f59d541f6b98a5cf360d4707",
+      "result_sha256": "9aed9645ecd12cd48a18f69621b573b1eec0bb1a28e8043b58b44a4680cc18e8"
+    },
+    {
+      "script": "vision_location_experiment.py",
+      "result": "vision_location_results.json",
+      "script_sha256": "e0e5acf0a43b33af1a67bcb79975f7718693aea27cc4b90e548dfcf2e4d00fbd",
+      "result_sha256": "6e545b14f6ec25e0964b1d964e699529a0a15d1e3488d82de4f685d8d0f29cf5"
+    },
+    {
+      "script": "timing_experiment.py",
+      "result": "timing_results.json",
+      "script_sha256": "61c719beae98f496d59a7b7dbd8724d37da65a149467aac623efac0e20b1a3cf",
+      "result_sha256": "dadb4dd03c907f9df6f392ad333c2204507051c3140bf12b742251d063ff9e2f"
+    },
+    {
+      "script": "control_execution_experiment.py",
+      "result": "control_execution_results.json",
+      "script_sha256": "528713feb5b2abe3f5ff049c7e615fe248516a92d7f2e478f4a918163f88bbdd",
+      "result_sha256": "5032814981b87bd2f042d843c8333943297c31123cc2285e51634a827c946a23"
+    },
+    {
+      "script": "control_gradient_experiment.py",
+      "result": "control_gradient_results.json",
+      "script_sha256": "c00ef9b08c9374203cfeda0db3f51ecf7e9dd14b6c4102698a8d1e92b2a55d0d",
+      "result_sha256": "15e798cd22a62a472139a8ab0e1345eb3c9d9d6eef25b61bba9fc89638c9d485"
+    },
+    {
+      "script": "cache_experiment.py",
+      "result": "cache_results.json",
+      "script_sha256": "e40b1b696e574b847879a1ede0c9e6c20b1aad5f68999544cc7d4e3023450be4",
+      "result_sha256": "c09cc018c141933bba2011e91a3343f36086d2127405d51ddafd9a3bd356ffff"
+    },
+    {
+      "script": "rwkv_chain_ablation.py",
+      "result": "rwkv_chain_ablation_results.json",
+      "script_sha256": "b5572af3ae93c0caa4237892971c046e99238db89f9e5bdd614f2f13751e36dd",
+      "original_script_sha256": "42461eb2f9e4427cff74af0957a994ab9ae21952cd22363793544d9acff59880",
+      "result_sha256": "8ce733897527ba674e6354e818e0542e63e86f866546be8c2fd27dda3a1e876a"
+    }
+  ],
+  "state_cache_sha256": "bfa63194ee5962ca511f628e74f91b3659b24e13d29e085d209d0cfd28d01882",
+  "publication_changes": {
+    "scripts": "Recorded script hashes identify the measured versions. The manifest identifies both the original and the published hashes for the four portable entry points.",
+    "results": "The grid model and Notebook CLI paths were replaced with portable identifiers. The linked Notebook record digest was updated accordingly. Measurements are unchanged.",
+    "state_cache": "The synthetic feature tensors are unchanged. The cache key uses a checkpoint SHA-256 and size in place of the absolute path and filesystem timestamp."
+  }
+}
