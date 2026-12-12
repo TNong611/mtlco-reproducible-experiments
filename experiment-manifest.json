@@ -97,6 +97,117 @@
       "script_sha256": "b5572af3ae93c0caa4237892971c046e99238db89f9e5bdd614f2f13751e36dd",
       "original_script_sha256": "42461eb2f9e4427cff74af0957a994ab9ae21952cd22363793544d9acff59880",
       "result_sha256": "8ce733897527ba674e6354e818e0542e63e86f866546be8c2fd27dda3a1e876a"
+    },
+    {
+      "script": "vision_spatial_experiment.py",
+      "result": "vision_spatial_results.json",
+      "script_sha256": "9d08d97d024f2e1a4c7449b4bed12fda3f60e55c5167cf3479208caa10c0ee32",
+      "result_sha256": "ab70f087c5753626bb168b74045f012f8b3620a2682ad52bc79713330ae0959a",
+      "additional_records": [
+        {
+          "file": "vision_spatial_ablation_no_coord.json",
+          "sha256": "71545215817f07e11645cdef462e6eea3de4e48109aa81230facfee16e2bf249"
+        },
+        {
+          "file": "vision_spatial_ablation_no_pe.json",
+          "sha256": "68dc3b5284031588067b170a9d0843b50c9a91a9c034f91b1683b443e70aa709"
+        },
+        {
+          "file": "vision_spatial_ablation_no_query.json",
+          "sha256": "0094e19331b45b45e2d4720b319db019db93fd89dd546f6bc080a838c6d19d66"
+        },
+        {
+          "file": "vision_spatial_ablation_no_cross.json",
+          "sha256": "a2b11f8b25d40fa4f99a8c0d63efdd1086aad94a679106840ae3778bd7d62e52"
+        },
+        {
+          "file": "vision_spatial_ablation_no_coord_k1.json",
+          "sha256": "d5780a4538af9bf1cfe9b3de24abf6e57ed83cb987ccacbcaf3ff28d7336f7b1"
+        },
+        {
+          "file": "vision_spatial_ablation_no_pe_k1.json",
+          "sha256": "9ed23fe1a5e417c0714faea605056ed6a8e824fb7702b18ab04cd021b63b18bc"
+        }
+      ]
+    },
+    {
+      "script": "grid_noise_experiment.py",
+      "result": "grid_noise_results.json",
+      "script_sha256": "d068e6f54e656bf3017133790848dbbe7804ec7254bddb9c1aaf031e6179f4af",
+      "result_sha256": "a866ba2fd71c164469a8b02858293eb807070bb0bd7df2617fa5d97e4795b33a",
+      "original_script_sha256": "86b6c60eed7036c5ccd021e3d31e2d0b28739edeb981f03b40a7e2ea5af19864",
+      "original_result_sha256": "6b50e1e7ceec8c02b5981a6dcb795b5c75a116d05758fcc8aefbd5bae427ee32",
+      "additional_records": [
+        {
+          "file": "grid_noise_ablation_results.json",
+          "sha256": "59438e2015216dd85d16153d370ab446e6417b02f7021c79650fa85d76ff9f70",
+          "original_sha256": "9fb24a01d326fc2e65e7ce43d40d06b641626e5792441a3bc88887b9167a2535"
+        },
+        {
+          "file": "grid_noise_results_v1.json",
+          "sha256": "ee37af4c78283f5f65b6655a559a5cce65911c7b89ffebfc99c4ee17d0ec2314",
+          "original_sha256": "730c40c17beeafca98f4a4c931a69c31a9d84dc2053a8c39c04c4d22a43ed45d",
+          "archive_only": true
+        },
+        {
+          "file": "grid_noise_ablation_results_v1.json",
+          "sha256": "2456208a644f5a440835e9a8a3e0a4073b863cf2d52d0c9723db984176220b50",
+          "original_sha256": "313f92abc7a1ec2b2a9c98fc39567a523b7badcdb8b81c246036f9702e9546f6",
+          "archive_only": true
+        },
+        {
+          "file": "grid_noise_results_v2_long.json",
+          "sha256": "f3a7e47864d774d5b9980228395e0c335780f44932ed5060d0ab70a4585d7411",
+          "original_sha256": "cc64e1cbdc656c5f7c2577c40e80ea0984ec57f1aada98d66b11f9356fed8158",
+          "archive_only": true
+        },
+        {
+          "file": "grid_noise_ablation_results_v2_long.json",
+          "sha256": "26d53d39f2f97ae6967a312d7220beb99f0e4133e1a0019cbfafcd324d1b7fcd",
+          "original_sha256": "0fd7fcfb97dbbb4cba410f2b36e961cbd5cd006933db8cf6fe328f8fe0c7505d",
+          "archive_only": true
+        },
+        {
+          "file": "grid_noise_replay_results.json",
+          "sha256": "fa4e724aee9926c081063ddd2bf15dc0a45891b2e01309a429b3c477ad4c80d5",
+          "verification_run": true
+        },
+        {
+          "file": "grid_noise_ablation_replay_results.json",
+          "sha256": "84af3584968cbeedb5b9a04aef7fc4d5df76dd6c3d3428696a8d1b13513f3b80",
+          "verification_run": true
+        }
+      ]
+    },
+    {
+      "script": "rwkv_hidden_flip_experiment.py",
+      "result": "rwkv_hidden_flip_results.json",
+      "script_sha256": "9b8914c1a3156c8c025fa405fb486b9e630fbb1fef4c6e0380b485319e851f18",
+      "result_sha256": "ff553e6e646f031c950bec2332e28eee7a4dfa364e49ddd2560e582b671f4b69",
+      "original_script_sha256": "9ae3be66d4d60ab12d7fb54ce5150a514a357143d66f7d0dc65e54a5f008f5c4",
+      "additional_records": [
+        {
+          "file": "rwkv_hidden_flip_neverhidden_results.json",
+          "sha256": "35acaa172be32661925e9ec6df99493b546b1e5a4888f97795c7f85d4a6dfc20"
+        }
+      ]
+    },
+    {
+      "script": "rwkv_feedback_attribution.py",
+      "result": "rwkv_feedback_attribution_g1_inj0.json",
+      "script_sha256": "fd83621878c55cb15670195924caf103cf5d233081b982f46cbcf7e3a8bb844e",
+      "result_sha256": "6b22ac122693df77b656d2bb533295ac0daff26830980da066e7afe4268e4d48",
+      "original_script_sha256": "d0b9e2f064991df2c98765ab0cc69b4a014d279828d07f09971a44cc36afdd4d",
+      "additional_records": [
+        {
+          "file": "rwkv_feedback_attribution_g0.24_inj128.json",
+          "sha256": "8b7051b8d17cd59d83a600264e92bfdc8a1984b54745b6bb88c288f5c9ff7da0"
+        },
+        {
+          "file": "rwkv_feedback_attribution_g0.24_inj128mixed_testmixed.json",
+          "sha256": "d0e5a8841234621853bdacca43888a26adb0734f9bda9753ecfa187d47f25fe1"
+        }
+      ]
     }
   ],
   "state_cache_sha256": "bfa63194ee5962ca511f628e74f91b3659b24e13d29e085d209d0cfd28d01882",
@@ -104,5 +215,44 @@
     "scripts": "Recorded script hashes identify the measured versions. The manifest identifies both the original and the published hashes for the four portable entry points.",
     "results": "The grid model and Notebook CLI paths were replaced with portable identifiers. The linked Notebook record digest was updated accordingly. Measurements are unchanged.",
     "state_cache": "The synthetic feature tensors are unchanged. The cache key uses a checkpoint SHA-256 and size in place of the absolute path and filesystem timestamp."
-  }
+  },
+  "supporting_files": [
+    {
+      "file": "rwkv_runtime.py",
+      "sha256": "423a4564f8c91b8f6ff0b2deff02bea51158d55e4d7b789fa9c7c38ce2e52c21"
+    },
+    {
+      "file": "merge_spatial_results.py",
+      "sha256": "7060afc9b7b842dce8f2df59eb1747fd74faffaee7c5996d3668dab7a6c569e2",
+      "original_sha256": "5762ff27f2168b821ca61570750cea951e8765f6963e14bae5c5f50f9042196d"
+    },
+    {
+      "file": "test_hidden_flip_fixtures.py",
+      "sha256": "ae52884e4be99104fdfa24d811f2ff551c5e5995cca8eba4f87a1176567f079d"
+    },
+    {
+      "file": "grid_noise_states.pt",
+      "sha256": "0069ad8dedfa0d20b911cfb5e60acd51a81f37cfe517563805bc3245d88b1b6b",
+      "original_sha256": "9ee0d7e578cfc0b1f1f95265bd24912c5a9965ac02d18dea3dba625c10b4bd98"
+    },
+    {
+      "file": "grid_noise_states_v1.pt",
+      "sha256": "1ca34817f0119ded77a96b8e71d0db4f64092e4cef6daf6bc0612a26c8a393b9",
+      "original_sha256": "2f306c9d640fda25ec7a8b3cd76e839983f956cf0c4ca1971a4e22956006b22f"
+    },
+    {
+      "file": "grid_noise_states_v2_long.pt",
+      "sha256": "41cd731a2e1cb2933d5fd7779a637b5e9d178fa4bb7058f7e29d5c7b93cb997a",
+      "original_sha256": "0d0d33349326988d5edf9d9bb584ca8037400a502345c45832acdeb38f18860e"
+    },
+    {
+      "file": "audit_results.py",
+      "sha256": "bdff13c2d0007400ced3e8bf6b8f160e6e721683afcae537a63e06f1383f7757"
+    },
+    {
+      "file": "audit_results.json",
+      "sha256": "0f9f066fd013b4dd92ba32b04b0311790ed12807d57bdaea074d221f60bcca62"
+    }
+  ],
+  "architecture": "MTLCO"
 }
